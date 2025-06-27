@@ -1,0 +1,57 @@
+# ASP.NET
+# Build and deploy ASP.NET Core project using .NET 8 and Azure Web App
+
+trigger:
+- master
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+
+steps:
+# 1️⃣ Use .NET 8 SDK
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '8.0.x'
+    installationPath: $(Agent.ToolsDirectory)/dotnet
+
+# 2️⃣ Restore NuGet packages
+- task: NuGetCommand@2
+  inputs:
+    restoreSolution: '$(solution)'
+
+# 3️⃣ Build Solution using CmdLine
+- task: CmdLine@2
+  displayName: "Build Solution"
+  inputs:
+    script: |
+      dotnet build --configuration Release
+
+# 4️⃣ Publish project using CmdLine (update the project path as needed)
+- task: CmdLine@2
+  displayName: "Publish Project"
+  inputs:
+    script: |
+      dotnet publish **/*.Host.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)
+
+# 5️⃣ Publish Build Artifacts
+- task: PublishBuildArtifacts@1
+  displayName: "Publish Artifact to Pipeline"
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)/publish'
+    artifactName: 'drop'
+
+# 6️⃣ Deploy to Azure Web App
+- task: AzureRmWebAppDeployment@5
+  displayName: "Deploy to Azure Web App"
+  inputs:
+    ConnectionType: 'AzureRM'
+    azureSubscription: 'Visual Studio Enterprise Subscription (fd7a0e48-ef92-4ae6-b1a7-6a62c6dd318d)'
+    appType: 'webApp'
+    WebAppName: 'abp-backend-dev'
+    package: '$(Build.ArtifactStagingDirectory)'

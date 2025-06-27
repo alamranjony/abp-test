@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\common.props" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MAS.FloraFire.ClientPortal</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Shippings\**" />
+    <EmbeddedResource Remove="Shippings\**" />
+    <None Remove="Shippings\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MAS.FloraFire.ClientPortal.Domain\MAS.FloraFire.ClientPortal.Domain.csproj" />
+    <ProjectReference Include="..\MAS.FloraFire.ClientPortal.Application.Contracts\MAS.FloraFire.ClientPortal.Application.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GlobalPayments.Api" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.4" />
+    <PackageReference Include="NPOI" Version="2.7.2" />
+    <PackageReference Include="Quartz.Serialization.Json" Version="3.11.0" />
+    <PackageReference Include="Volo.Abp.BackgroundWorkers.Quartz" Version="8.2.1" />
+    <PackageReference Include="Twilio" Version="7.2.3" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="Volo.Abp.BlobStoring.Azure" Version="8.3.4" />
+    <PackageReference Include="Volo.Abp.Imaging.Abstractions" Version="8.3.4" />
+    <PackageReference Include="Volo.Abp.Imaging.ImageSharp" Version="8.3.4" />
+    <PackageReference Include="Volo.Abp.PermissionManagement.Application" Version="8.2.1" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Application" Version="8.2.1" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Application" Version="8.2.1" />
+    <PackageReference Include="Volo.Abp.Account.Application" Version="8.2.1" />
+    <PackageReference Include="Volo.Abp.Identity.Application" Version="8.2.1" />
+    <PackageReference Include="Volo.Abp.Sms" Version="8.2.1" />
+    <PackageReference Include="Volo.Abp.TenantManagement.Application" Version="8.2.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.Http" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.Security" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.Federation" Version="4.10.*" />
+  </ItemGroup>
+</Project>

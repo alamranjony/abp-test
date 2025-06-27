@@ -1,0 +1,75 @@
+stages:
+  - build-backend
+  - deploy-backend
+  - build-frontend
+  - deploy-frontend
+
+variables:
+  BACKEND_PATH: "src/MAS.FloraFire.ClientPortal.HttpApi.Host"
+  ANGULAR_PATH: "angular"
+
+build-backend:
+  stage: build-backend
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  before_script:
+    - curl -sL https://deb.nodesource.com/setup_20.x | bash
+    - apt-get update && apt-get install -y zip
+    - apt-get install -y nodejs
+    - export PATH="$PATH:/root/.dotnet/tools"
+    - dotnet tool install -g Volo.Abp.Cli
+  script:
+    - cd $BACKEND_PATH
+    - abp install-libs
+    - dotnet restore
+    - dotnet build --configuration Release --no-restore
+    - dotnet publish --configuration Release --output out --no-build --no-restore
+    - cd out
+    - zip -r ../backend.zip .
+  artifacts:
+    paths:
+      - $BACKEND_PATH/backend.zip
+  when: manual
+
+deploy-backend:
+  stage: deploy-backend
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - "echo 'Deploying backend to Azure App Service'"
+    - curl -v --connect-timeout 60 --max-time 600 -X POST -u $AZURE_BACKEND_WA_USERNAME:$AZURE_BACKEND_WA_PASSWORD -T "$BACKEND_PATH/$PUBLISH_PATH/backend.zip" "https://$AZURE_BACKEND_WA_SITE.scm.azurewebsites.net/api/publish?type=zip"
+  when: manual
+
+build-frontend:
+  stage: build-frontend
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  before_script:
+    - curl -sL https://deb.nodesource.com/setup_20.x | bash
+    - apt-get update && apt-get install -y zip
+    - apt-get install -y nodejs
+    - npm install -g @angular/cli
+    - export PATH="$PATH:/root/.dotnet/tools"
+    - dotnet tool install -g Volo.Abp.Cli
+    - npm install -g yarn
+  script:
+    - cd $ANGULAR_PATH
+    - yarn
+    - abp generate-proxy -t ng -a proxyGenerateProd
+    - yarn build:prod
+    - cp "files for pipeline/web.config" "dist/ClientPortal/"
+    - cd dist/ClientPortal
+    - zip -r ../../frontend.zip ./*
+  artifacts:
+    paths:
+      - $ANGULAR_PATH/frontend.zip
+  when: manual
+
+deploy-frontend:
+  stage: deploy-frontend
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - "echo 'Deploying frontend to Azure Storage or App Service'"
+    - curl -v --connect-timeout 60 --max-time 600 -X POST -u $AZURE_FRONTEND_WA_USERNAME:$AZURE_FRONTEND_WA_PASSWORD -T "$ANGULAR_PATH/frontend.zip" "https://$AZURE_FRONTEND_WA_SITE.scm.azurewebsites.net/api/publish?type=zip"
+  when: manual

@@ -1,0 +1,78 @@
+﻿using System;
+using System.Threading.Tasks;
+using MAS.FloraFire.ClientPortal.Middlewares;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Serilog;
+using Serilog.Events;
+using Serilog.Sinks.MSSqlServer;
+
+namespace MAS.FloraFire.ClientPortal;
+
+public class Program
+{
+    public static async Task<int> Main(string[] args)
+    {
+        try
+        {
+            Log.Information("Starting MAS.FloraFire.ClientPortal.HttpApi.Host.");
+            var builder = WebApplication.CreateBuilder(args);
+            builder
+                .Host.AddAppSettingsSecretsJson()
+                .UseAutofac()
+                .UseSerilog(
+                    (context, services, loggerConfiguration) =>
+                    {
+                        loggerConfiguration
+#if DEBUG
+                            .MinimumLevel.Debug()
+#else
+                            .MinimumLevel.Information()
+#endif
+                            .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+                            .MinimumLevel.Override(
+                                "Microsoft.EntityFrameworkCore",
+                                LogEventLevel.Warning
+                            )
+                            .Enrich.FromLogContext()
+                            .WriteTo.Async(c => c.File("Logs/logs.txt"))
+                            .WriteTo.Async(c => c.Console())
+                            .WriteTo.MSSqlServer(
+                                connectionString: builder.Configuration.GetConnectionString(
+                                    "Default"
+                                ),
+                                sinkOptions: new MSSqlServerSinkOptions()
+                                {
+                                    TableName = "AppErrorLog",
+                                    AutoCreateSqlTable = true,
+                                },
+                                columnOptions: ErrorLogColumnOptions.GetColumnOption(),
+                                restrictedToMinimumLevel: LogEventLevel.Error
+                            )
+                            .WriteTo.Async(c => c.AbpStudio(services));
+                    }
+                );
+            await builder.AddApplicationAsync<ClientPortalHttpApiHostModule>();
+            var app = builder.Build();
+            await app.InitializeApplicationAsync();
+            await app.RunAsync();
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            if (ex is HostAbortedException)
+            {
+                throw;
+            }
+
+            Log.Fatal(ex, "Host terminated unexpectedly!");
+            return 1;
+        }
+        finally
+        {
+            await Log.CloseAndFlushAsync();
+        }
+    }
+}

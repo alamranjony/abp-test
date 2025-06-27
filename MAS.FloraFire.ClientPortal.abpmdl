@@ -1,0 +1,85 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.Account": {
+      "version": "8.2.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "8.2.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.Identity": {
+      "version": "8.2.1",
+      "isInstalled": true
+    },
+    "Volo.Abp.TenantManagement": {
+      "version": "8.2.1",
+      "isInstalled": true
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "MAS.FloraFire.ClientPortal.Application": {
+      "path": "src/MAS.FloraFire.ClientPortal.Application/MAS.FloraFire.ClientPortal.Application.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.Application.Tests": {
+      "path": "test/MAS.FloraFire.ClientPortal.Application.Tests/MAS.FloraFire.ClientPortal.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "MAS.FloraFire.ClientPortal.Domain.Shared": {
+      "path": "src/MAS.FloraFire.ClientPortal.Domain.Shared/MAS.FloraFire.ClientPortal.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.Application.Contracts": {
+      "path": "src/MAS.FloraFire.ClientPortal.Application.Contracts/MAS.FloraFire.ClientPortal.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.HttpApi": {
+      "path": "src/MAS.FloraFire.ClientPortal.HttpApi/MAS.FloraFire.ClientPortal.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.HttpApi.Client": {
+      "path": "src/MAS.FloraFire.ClientPortal.HttpApi.Client/MAS.FloraFire.ClientPortal.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.EntityFrameworkCore.Tests": {
+      "path": "test/MAS.FloraFire.ClientPortal.EntityFrameworkCore.Tests/MAS.FloraFire.ClientPortal.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "MAS.FloraFire.ClientPortal.EntityFrameworkCore": {
+      "path": "src/MAS.FloraFire.ClientPortal.EntityFrameworkCore/MAS.FloraFire.ClientPortal.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.TestBase": {
+      "path": "test/MAS.FloraFire.ClientPortal.TestBase/MAS.FloraFire.ClientPortal.TestBase.abppkg",
+      "folder": "test"
+    },
+    "MAS.FloraFire.ClientPortal.Domain.Tests": {
+      "path": "test/MAS.FloraFire.ClientPortal.Domain.Tests/MAS.FloraFire.ClientPortal.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "MAS.FloraFire.ClientPortal.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/MAS.FloraFire.ClientPortal.HttpApi.Client.ConsoleTestApp/MAS.FloraFire.ClientPortal.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "MAS.FloraFire.ClientPortal.DbMigrator": {
+      "path": "src/MAS.FloraFire.ClientPortal.DbMigrator/MAS.FloraFire.ClientPortal.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.HttpApi.Host": {
+      "path": "src/MAS.FloraFire.ClientPortal.HttpApi.Host/MAS.FloraFire.ClientPortal.HttpApi.Host.abppkg",
+      "folder": "src"
+    },
+    "MAS.FloraFire.ClientPortal.Domain": {
+      "path": "src/MAS.FloraFire.ClientPortal.Domain/MAS.FloraFire.ClientPortal.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+﻿{
+  "applications": {
+    "MAS.FloraFire.ClientPortal.HttpApi.Host": {
+      "type": "dotnet-project",
+      "launchUrl": "https://localhost:44375",
+      "path": "../../../src/MAS.FloraFire.ClientPortal.HttpApi.Host/MAS.FloraFire.ClientPortal.HttpApi.Host.csproj",
+      "kubernetesService": ".*-httpapihost$"  
+    },
+    "MAS.FloraFire.ClientPortal.Angular": {
+      "type": "cli",
+      "workingDirectory": "../../../angular",
+      "startCommand": "./start.ps1",
+      "launchUrl": "http://localhost:4200",
+      "kubernetesService": ".*-angular$"        
+    }
+  }
+}
